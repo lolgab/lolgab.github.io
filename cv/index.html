@@ -53,6 +53,9 @@
   .job h3 span { font-weight: 400; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .job .where { color: var(--muted); }
   .job ul { margin-top: 8px; }
+  .job h4 { margin: 16px 0 0; font: 500 15.5px/1.3 var(--text); color: var(--muted); }
+  .job h4 + ul { margin-top: 4px; }
+  .talks { margin-top: 8px; }
   .job li, .plain li { position: relative; padding-left: 16px; margin-top: 5px; }
   .job li::before, .plain li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; background: var(--ink); }
   .summary { font-size: 17px; line-height: 1.5; }
@@ -64,7 +67,8 @@
   .projects p { color: var(--muted); }
   .projects strong { color: var(--ink); font-weight: 500; }
   .break { break-before: page; }
-  .job, .projects div, .pairs div { break-inside: avoid; }
+  .job li, .plain li, .pairs div { break-inside: avoid; }
+  .job h3, .job .where { break-after: avoid; }
 
   @media (max-width: 720px) {
     .bar { padding: 16px; }
@@ -78,21 +82,24 @@
     .projects { grid-template-columns: 1fr; }
   }
 
-  @page { size: A4; margin: 15mm 16mm; }
+  @page { size: A4; margin: 13mm 16mm; }
   @media print {
-    body { background: #fff; font-size: 9.6pt; line-height: 1.42; }
+    body { background: #fff; font-size: 9.4pt; line-height: 1.4; }
     .bar { display: none; }
     .sheet { max-width: none; margin: 0; padding: 0; }
-    header.top h1 { font-size: 30pt; }
+    header.top h1 { font-size: 27pt; }
     header.top .role { font-size: 11.5pt; margin-top: 5pt; }
     header.top .reach { margin-top: 9pt; gap: 2pt 14pt; }
-    section { grid-template-columns: 30mm minmax(0, 1fr); column-gap: 6mm; margin-top: 15pt; }
+    section { grid-template-columns: 30mm minmax(0, 1fr); column-gap: 6mm; margin-top: 11pt; }
     section > h2 { font-size: 13.5pt; }
     .summary { font-size: 10.2pt; line-height: 1.45; }
-    .job + .job { margin-top: 11pt; }
+    .job + .job { margin-top: 9pt; }
     .job h3 { font-size: 10.6pt; }
     .job h3 span { font-size: 9.6pt; }
     .job ul { margin-top: 3pt; }
+    .job h4 { font-size: 9.6pt; margin-top: 7pt; }
+    .job h4 + ul { margin-top: 1pt; }
+    .talks { margin-top: 3pt; }
     .job li, .plain li { margin-top: 2pt; padding-left: 10pt; }
     .job li::before, .plain li::before { width: 3.2pt; height: 3.2pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .projects { gap: 6pt 18pt; margin-top: 4pt; }
@@ -114,7 +121,7 @@
 <main class="sheet">
   <header class="top">
     <h1>Lorenzo Gabriele</h1>
-    <p class="role">Software engineer. Scala backends, build tools and native compilation.</p>
+    <p class="role">Software engineer. Scala backends, PostgreSQL, Kubernetes on AWS.</p>
     <p class="reach">
       <span>San Demetrio Corone, Italy (remote)</span>
       <a href="mailto:lorenzolespaul@gmail.com">lorenzolespaul@gmail.com</a>
@@ -126,7 +133,7 @@
 
   <section>
     <h2>Summary</h2>
-    <p class="summary">Backend engineer with seven years at Codacy and eight in Scala open source. At work I build and run the services that analyse every commit Codacy receives. Outside it I am a maintainer in com-lihaoyi, a regular contributor to Scala Native, and the author of a JVM-free Scala toolchain, an HTTP server and a GUI toolkit that compile to native binaries.</p>
+    <p class="summary">Backend and infrastructure engineer with seven years at Codacy, a static analysis platform. I work on the Scala services, PostgreSQL databases and Kubernetes cluster on AWS that analyse every commit our customers push, and lately on making them cheaper to run.</p>
   </section>
 
   <section>
@@ -136,64 +143,22 @@
         <h3>Software Engineer, backend <span>2020 to present</span></h3>
         <p class="where">Codacy, Lisbon (remote)</p>
         <ul>
-          <li>Work on the analysis backend: the Scala services that receive commits, schedule analyses and run each linter or scanner as a short-lived pod on Kubernetes (AWS), with PostgreSQL behind them.</li>
-          <li>Maintain the tool integrations that Codacy runs, among them ESLint, PMD, Checkov, Trivy, Opengrep, Prospector and RuboCop, and tune how each one uses CPU and memory inside the cluster.</li>
-          <li>Proposed and led the upgrade of the whole codebase from Scala 2.11 to 2.12 and 2.13, which shortened compile times and CI runs for every team.</li>
-          <li>Reworked CI pipelines on CircleCI; some services went from 40 minutes to 5.</li>
-          <li>Built features that let organisations manage code quality settings across all their repositories at once.</li>
-          <li>Member of the tech guild, the internal group that decides on the stack and the direction of the architecture.</li>
-          <li>More than 3,000 pull requests merged since joining.</li>
+          <li>Build and run the Scala services, PostgreSQL databases and Kubernetes cluster on AWS that analyse every commit customers push.</li>
+          <li>Reduced cloud costs: cut the bill of the development and staging environments by more than $20,000 a year, led the effort that removed over 20 TB from the main database with no downtime, and right-sized analysis workloads so the same load runs on fewer nodes.</li>
+          <li>Improved reliability and visibility of the analysis pipeline, with non-blocking services on cats-effect and distributed tracing from webhook to result.</li>
+          <li>Shipped product features across the backend: organisation-wide coding standards, diff coverage on pull requests, billing and seats, dependency and DAST scanning.</li>
+          <li>Proposed and led the upgrade of the whole codebase from Scala 2.11 to 2.13, and cut CI times from 40 minutes to 5 on some services.</li>
+          <li>Member of the tech guild, the group that decides on the stack and the direction of the architecture.</li>
         </ul>
       </div>
       <div class="job">
         <h3>Open Source Engineer <span>July 2019 to 2020</span></h3>
         <p class="where">Codacy, Lisbon (remote)</p>
         <ul>
-          <li>Joined the team formed to maintain and extend Codacy’s open-source repositories.</li>
-          <li>Added language support to the product by packaging linters as Docker tools, for Python, PHP, Java, Scala, Kotlin and others.</li>
+          <li>Added language support to the product by packaging linters and security scanners as Docker tools.</li>
         </ul>
       </div>
     </div>
-  </section>
-
-  <section>
-    <h2>Open source</h2>
-    <div>
-      <div class="job">
-        <h3>Maintainer, com-lihaoyi <span>2018 to present</span></h3>
-        <ul>
-          <li>320 merged pull requests across the organisation: Mill, uTest, uPickle, Scalatags, FastParse, Ammonite, OS-Lib and others.</li>
-          <li>167 of them in the Mill build tool: Scala.js and Scala Native support, and caching that holds up in large repositories.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Contributor, Scala Native <span>2018 to present</span></h3>
-        <ul>
-          <li>74 merged pull requests in the compiler, the runtime and scala-native-loop, the libuv event loop that asynchronous code runs on.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Projects I started <span><a href="https://github.com/lolgab">github.com/lolgab</a></span></h3>
-        <div class="projects">
-          <div><p><strong>scalino</strong> (2026). A scala-cli for Scala Native and Scala.js whose compiler, linker and language server are native executables. No JVM on the machine.</p></div>
-          <div><p><strong>SNUnit</strong> (2020). HTTP servers in Scala Native on NGINX Unit and FreeUnit, with http4s, Tapir and Cask integrations.</p></div>
-          <div><p><strong>scalaui</strong> (2017). Desktop GUI toolkit for Scala Native with no third-party C libraries: Cocoa and Metal, Win32, X11.</p></div>
-          <div><p><strong>snipy</strong> (2019). Calls Python from Scala Native through the CPython C API, with conversions checked at compile time.</p></div>
-          <div><p><strong>snaptest</strong> (2021). Snapshot testing for munit, ScalaTest, uTest, specs2, weaver and ZIO Test.</p></div>
-          <div><p><strong>Layers</strong> (2026). Scala 3 compiler plugin that enforces a layered architecture at compile time.</p></div>
-          <div><p><strong>scala-native-crypto, scala-native-jdbc</strong>. java.security on OpenSSL; JDBC drivers for SQLite and DuckDB.</p></div>
-          <div><p><strong>Mill plugins</strong>. mill-scalablytyped, mill-mima, mill-crossplatform.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Talks</h2>
-    <ul class="plain">
-      <li><a href="https://lolgab.github.io/scala-italy/">SNUnit: scaling down HTTP services with Scala Native and NGINX Unit</a>. Scala Italy, 2023.</li>
-      <li>Scala Facile: l’ecosistema Singapore, on the com-lihaoyi libraries and tools. Scala Italy, 2021.</li>
-    </ul>
   </section>
 
   <section>
@@ -204,7 +169,6 @@
         <p class="where">University of Calabria. 106/110.</p>
         <ul>
           <li>Thesis: citation network analysis using PageRank and collaboration relationships.</li>
-          <li>Coursework in performance programming (a 3x speed-up over optimised C with x86-64 assembly and AVX) and embedded systems (a PID temperature controller for an espresso machine on a bare AVR).</li>
         </ul>
       </div>
       <div class="job">
@@ -218,12 +182,23 @@
   </section>
 
   <section>
+    <h2>Open source</h2>
+    <div>
+      <p>In my spare time I am a maintainer in <a href="https://github.com/com-lihaoyi">com-lihaoyi</a> (320 merged pull requests, half of them in the Mill build tool) and a contributor to Scala Native. I wrote <a href="https://lolgab.github.io/snunit/">SNUnit</a>, an HTTP server for Scala Native, and <a href="https://lolgab.github.io/scalino/">scalino</a>, a Scala toolchain that runs without a JVM. The rest is on <a href="https://lolgab.github.io/">lolgab.github.io</a>.</p>
+      <ul class="plain talks">
+        <li>Talk: <a href="https://lolgab.github.io/scala-italy/">SNUnit: scaling down HTTP services with Scala Native and NGINX Unit</a>. Scala Italy, 2023.</li>
+        <li>Talk: Scala Facile: l’ecosistema Singapore. Scala Italy, 2021.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
     <h2>Skills</h2>
     <dl class="pairs">
-      <dt>Languages</dt><dd>Scala 2 and 3 on the JVM, Native and JS; C; Java; SQL; x86-64 assembly</dd>
-      <dt>Libraries</dt><dd>cats-effect, http4s, Tapir, Play, the com-lihaoyi stack</dd>
-      <dt>Infrastructure</dt><dd>Kubernetes, Docker, AWS, PostgreSQL, CircleCI, GitHub Actions</dd>
-      <dt>Build tools</dt><dd>Mill, sbt, Scala CLI</dd>
+      <dt>Languages</dt><dd>Scala 2 and 3 on the JVM, Native and JS; Java; C; SQL</dd>
+      <dt>Backend</dt><dd>cats-effect, http4s, Play, PostgreSQL, RabbitMQ</dd>
+      <dt>Infrastructure</dt><dd>AWS (EKS, EC2, RDS), Kubernetes, Terraform, Docker, Prometheus, Grafana</dd>
+      <dt>Build and CI</dt><dd>Mill, sbt, CircleCI, GitHub Actions</dd>
       <dt>Spoken</dt><dd>Italian (native), English (C1)</dd>
     </dl>
   </section>
