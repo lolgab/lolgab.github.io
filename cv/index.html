@@ -133,29 +133,58 @@
 
   <section>
     <h2>Summary</h2>
-    <p class="summary">Backend and infrastructure engineer with seven years at Codacy, a static analysis platform. I work on the Scala services, PostgreSQL databases and Kubernetes cluster on AWS that analyse every commit our customers push, and lately on making them cheaper to run.</p>
+    <p class="summary">Backend engineer, seven years at Codacy, which runs linters and security scanners on every commit and pull request its customers push. Since 2024 I have worked on the pipeline that schedules and runs those analyses, and most of that work has gone into making it fail less and cost less.</p>
   </section>
 
   <section>
     <h2>Experience</h2>
     <div>
       <div class="job">
-        <h3>Software Engineer, backend <span>2020 to present</span></h3>
+        <h3>Software Engineer <span>July 2019 to present</span></h3>
         <p class="where">Codacy, Lisbon (remote)</p>
+
+        <h4>Analysis platform, 2024 to present</h4>
         <ul>
-          <li>Build and run the Scala services, PostgreSQL databases and Kubernetes cluster on AWS that analyse every commit customers push.</li>
-          <li>Reduced cloud costs: cut the bill of the development and staging environments by more than $20,000 a year, led the effort that removed over 20 TB from the main database with no downtime, and right-sized analysis workloads so the same load runs on fewer nodes.</li>
-          <li>Improved reliability and visibility of the analysis pipeline, with non-blocking services on cats-effect and distributed tracing from webhook to result.</li>
-          <li>Shipped product features across the backend: organisation-wide coding standards, diff coverage on pull requests, billing and seats, dependency and DAST scanning.</li>
-          <li>Proposed and led the upgrade of the whole codebase from Scala 2.11 to 2.13, and cut CI times from 40 minutes to 5 on some services.</li>
-          <li>Member of the tech guild, the group that decides on the stack and the direction of the architecture.</li>
+          <li>Redesigned how analysis workers start and stop, and co-wrote the RFC. Each worker is now a Kubernetes Job that starts with its work already assigned and reports the result as an event. The polling hand-off went away, and so did the task that cleaned up workers that never exited. In production since February 2026.</li>
+          <li>Found why batch dependency scans left workers idle until a 20-minute timeout. After the fix, a scan of 5,500 repositories takes about 50 minutes instead of more than 4 hours.</li>
+          <li>Rewrote the job scheduler from Akka actors to cats-effect, and put every job through one queue with a limit per organisation, so one large customer cannot hold up the others.</li>
+          <li>Moved Git cloning off a shared network file system (treeless clones on local disk) and deleted the file system in 2025. Pull request analysis now reads diffs and file contents from the GitHub, GitLab and Bitbucket APIs and does not clone.</li>
+          <li>Changed how the heaviest linters run. ESLint runs killed for memory went from 35.6% to 3.1%, Checkov failures from 6.5% to 1.6%, and Python analysis of a 7,000-file repository from 116 seconds to 14.</li>
+          <li>Fixed analyses that took 4 hours on repositories with millions of duplicated ignore rules (now 2 minutes), and a race with deleted branches that cut repository sync errors to a tenth.</li>
         </ul>
-      </div>
-      <div class="job">
-        <h3>Open Source Engineer <span>July 2019 to 2020</span></h3>
-        <p class="where">Codacy, Lisbon (remote)</p>
+
+        <h4>Infrastructure cost, 2024 to present</h4>
         <ul>
-          <li>Added language support to the product by packaging linters and security scanners as Docker tools.</li>
+          <li>One of four engineers who took the main PostgreSQL database from 52 TB to 10 TB in May 2026. I measured the tables in 2024, which started the work, wrote deletion scripts, and fixed the retention job so the data stays deleted.</li>
+          <li>On my own, replaced the code duplication tables, which retention had never cleaned, with tables it can clean: dual writes, reads behind a flag, a brownout in production, then 7 TB dropped with no downtime. Estimated saving: $20,000 a year.</li>
+          <li>Sized analysis pods from a week of usage data. The largest scanner’s memory request went from 7 GiB to 2 GiB and the worker’s from 3.5 GiB to 2 GiB. Together with a colleague’s scheduling changes, analysis node-hours per weekday fell by 24%.</li>
+          <li>Development and staging clusters now switch off at night and at weekends, and staging keeps 3 always-on nodes instead of 7.</li>
+        </ul>
+
+        <h4>Security products, 2024 to 2026</h4>
+        <ul>
+          <li>Dependency scanning: built the ingestion of software bills of materials (parsing, licences, storage, deletion with the repository) and took the dependency summary query from 12 seconds to 0.1.</li>
+          <li>Dynamic scanning: wrote the executor that runs OWASP ZAP scans as Kubernetes Jobs that can reach the internet and nothing inside the cluster.</li>
+        </ul>
+
+        <h4 class="break">Product backend, 2021 to 2023</h4>
+        <ul>
+          <li>Seats and billing: merged commit authors who use several emails, using GitHub user IDs, so one person counts once (almost 100 authors merged in one organisation on the first day). Seats count only people with analysed commits in the last 90 days.</li>
+          <li>Wrote the RFC and the organisation setting that forbids logging in through a second Git provider, which closed a way around enforced two-factor authentication.</li>
+          <li>Backend for coding standards shared across an organisation’s repositories, and for coverage of the changed lines in a pull request.</li>
+          <li>Fixed an out-of-memory error in the service that talks to Git providers: about 1,000 errors an hour at peak, none after the deploy.</li>
+        </ul>
+
+        <h4>Analysis tools, 2019 to 2021</h4>
+        <ul>
+          <li>Wrote the service that holds the catalogue of analysis tools and their rules (2020), and I am still its main author.</li>
+          <li>Added analysers to the product: staticcheck for Go, jscpd for TypeScript duplication, Checkov for Terraform, Roslyn analysers for C#, Prospector for Python.</li>
+        </ul>
+
+        <h4>Throughout</h4>
+        <ul>
+          <li>Moved the codebase to Scala 2.13: the first service in 2021, then the shared libraries, the workers and the main application. Moved services from Akka to http4s and cats-effect, and deleted about 39,000 lines of a legacy internal API.</li>
+          <li>Member of the tech guild, which decides on the stack. Four RFCs, three of them acted on. Mentor to a new engineer, on the on-call rota.</li>
         </ul>
       </div>
     </div>
@@ -196,8 +225,8 @@
     <h2>Skills</h2>
     <dl class="pairs">
       <dt>Languages</dt><dd>Scala 2 and 3 on the JVM, Native and JS; Java; C; SQL</dd>
-      <dt>Backend</dt><dd>cats-effect, http4s, Play, PostgreSQL, RabbitMQ</dd>
-      <dt>Infrastructure</dt><dd>AWS (EKS, EC2, RDS), Kubernetes, Terraform, Docker, Prometheus, Grafana</dd>
+      <dt>Backend</dt><dd>cats-effect, http4s, Play, Slick, PostgreSQL, RabbitMQ</dd>
+      <dt>Infrastructure</dt><dd>AWS (EKS, EC2, RDS, S3), Kubernetes, Terraform, Docker, Prometheus, Grafana</dd>
       <dt>Build and CI</dt><dd>Mill, sbt, CircleCI, GitHub Actions</dd>
       <dt>Spoken</dt><dd>Italian (native), English (C1)</dd>
     </dl>

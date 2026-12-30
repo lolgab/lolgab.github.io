@@ -3,88 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lorenzo Gabriele: Scala Native, Mill and the backend at Codacy</title>
-<meta name="description" content="Lorenzo Gabriele is a software engineer at Codacy and the author of scalino, SNUnit and scalaui: Scala that compiles to native binaries and runs without a JVM.">
+<title>Lorenzo Gabriele: backend engineer at Codacy, Scala without the JVM</title>
+<meta name="description" content="Lorenzo Gabriele is a backend engineer at Codacy and the author of scalino, SNUnit and scalaui: Scala that compiles to native binaries and runs without a JVM.">
 <meta property="og:title" content="Lorenzo Gabriele">
-<meta property="og:description" content="Software engineer at Codacy. Author of scalino, SNUnit and scalaui: Scala without the JVM.">
+<meta property="og:description" content="Backend engineer at Codacy. Author of scalino, SNUnit and scalaui: Scala without the JVM.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://lolgab.github.io/">
-<meta name="theme-color" content="#dc322f">
+<meta name="theme-color" content="#121110">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23dc322f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=zodiak@100,300&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="corners" id="top" data-ink="red">
-  <a href="#top">lolgab</a>
+<header class="bar" id="top">
   <nav aria-label="Sections">
-    <a href="#work">Projects</a>
+    <a href="#codacy">Codacy</a>
+    <a href="#open-source">Open source</a>
     <a href="#about">About</a>
+    <a href="#contact">Contact</a>
     <a href="cv/">Résumé</a>
   </nav>
 </header>
 
 <main>
 
-<section class="hero" data-ink="red">
-  <h1><span>Lorenzo</span> <span>Gabriele</span></h1>
-  <div class="hero-foot">
-    <p>Software engineer at Codacy. In my own time I make Scala run without the JVM: a compiler, an HTTP server and a GUI toolkit that ship as native binaries.</p>
-    <a class="button" href="cv/">Read the résumé</a>
+<section class="hero">
+  <div class="grid">
+    <div class="hero-main">
+      <h1><span>Lorenzo</span> <span>Gabriele</span></h1>
+      <p class="hero-say">Backend engineer at Codacy, working from San Demetrio Corone in Calabria. In my own time I make Scala compile to native binaries that run without a JVM.</p>
+      <div class="hero-act">
+        <a class="button" href="cv/">Read the résumé</a>
+        <a class="link" href="https://github.com/lolgab">github.com/lolgab</a>
+      </div>
+    </div>
+    <div class="lately">
+      <h2>Merged lately</h2>
+      <ul id="lately">
+        <li><a href="https://github.com/lolgab/scalino/pull/33">Incremental compile in rounds by API hash: a body edit compiles one file</a><span>scalino, <time datetime="2026-12-29">29 December</time></span></li>
+        <li><a href="https://github.com/depaolaluigi123/OfficinaFX/pull/5">plugin_check: check the factory presets of LV2 bundles</a><span>OfficinaFX, <time datetime="2026-12-29">29 December</time></span></li>
+        <li><a href="https://github.com/cquiroz/sbt-tzdb/pull/380">Update tzdb to 2026f</a><span>sbt-tzdb, <time datetime="2026-12-29">29 December</time></span></li>
+        <li><a href="https://github.com/depaolaluigi123/OfficinaFX/pull/3">Publish Linux packages: .deb/.rpm, APT and DNF repositories, AUR</a><span>OfficinaFX, <time datetime="2026-12-28">28 December</time></span></li>
+        <li><a href="https://github.com/lolgab/scalino/pull/32">Incremental compile: no slower than a clean build when many files are recompiled</a><span>scalino, <time datetime="2026-12-26">26 December</time></span></li>
+      </ul>
+    </div>
+  </div>
+  <figure class="band">
+    <div class="band-frame">
+      <img src="assets/san-demetrio-panorama.jpg" width="1920" height="573" alt="The roofs of San Demetrio Corone on a hillside, with the plain and the sea behind them" decoding="async">
+    </div>
+    <figcaption>San Demetrio Corone, an Arbëreshë town in the hills of Calabria, from Via Panoramica.</figcaption>
+  </figure>
+</section>
+
+<section class="codacy" id="codacy" data-reveal>
+  <div class="grid">
+    <h2 class="h2 r">At Codacy</h2>
+    <p class="intro r" style="--i:1">Codacy runs linters and security scanners on every commit and pull request its customers push. I joined in July 2019, and since 2024 I have worked on the pipeline that schedules and runs those analyses. Most of that work has gone into making it fail less and cost less.</p>
+  </div>
+  <table class="results">
+    <caption class="vh">Before and after, from work I did or took part in at Codacy</caption>
+    <thead>
+      <tr><th scope="col">What changed</th><th scope="col">Before</th><th scope="col">After</th></tr>
+    </thead>
+    <tbody>
+      <tr class="r" style="--i:2"><th scope="row">The main PostgreSQL database, with three colleagues</th><td data-th="Before">52 TB</td><td data-th="After">10 TB</td></tr>
+      <tr class="r" style="--i:3"><th scope="row">A dependency scan of 5,500 repositories</th><td data-th="Before">over 4 h</td><td data-th="After">50 min</td></tr>
+      <tr class="r" style="--i:4"><th scope="row">A repository with millions of duplicated ignore rules</th><td data-th="Before">4 h</td><td data-th="After">2 min</td></tr>
+      <tr class="r" style="--i:5"><th scope="row">Python analysis of a 7,000-file repository</th><td data-th="Before">116 s</td><td data-th="After">14 s</td></tr>
+      <tr class="r" style="--i:6"><th scope="row">The dependency summary query</th><td data-th="Before">12 s</td><td data-th="After">0.1 s</td></tr>
+      <tr class="r" style="--i:7"><th scope="row">Memory requested by the largest scanner</th><td data-th="Before">7 GiB</td><td data-th="After">2 GiB</td></tr>
+      <tr class="r" style="--i:8"><th scope="row">Always-on nodes in the staging cluster</th><td data-th="Before">7</td><td data-th="After">3</td></tr>
+      <tr class="r" style="--i:9"><th scope="row">Out-of-memory errors an hour in the Git provider service</th><td data-th="Before">about 1,000</td><td data-th="After">none</td></tr>
+    </tbody>
+  </table>
+  <div class="grid how">
+    <p class="r">Each analysis worker is now a Kubernetes Job that starts with its work already assigned and reports the result as an event. I co-wrote the RFC, and it has been in production since February 2026. The job scheduler went from Akka actors to cats-effect, with one queue and a limit per organisation, so one large customer cannot hold up the others.</p>
+    <p class="r" style="--i:1">Pull request analysis reads diffs and file contents from the GitHub, GitLab and Bitbucket APIs and no longer clones. The shared network file system the clones lived on was deleted in 2025. The rest, year by year, is in <a class="link" href="cv/">the résumé</a>.</p>
   </div>
 </section>
 
-<section class="work" id="work" data-ink="dark">
-  <div class="split">
-    <div class="head" data-reveal>
-      <h2 class="h2 r">Open source</h2>
-      <p class="lede r" style="--i:1" id="live">Twelve projects I started and still maintain. Most recent push: <a class="link" href="https://github.com/lolgab/scalino">scalino</a>, December 2026.</p>
-    </div>
+<section class="oss" id="open-source">
+  <div class="grid" data-reveal>
+    <h2 class="h2 r">Open source</h2>
+    <p class="intro r" style="--i:1">Twelve projects I started and still maintain, in my own time. Most of them are about running Scala without a JVM: as one executable that starts at once and needs nothing installed first.</p>
+  </div>
 
-    <ul class="rows" data-reveal="rows">
-      <li class="r" style="--i:0">
-        <a class="row" href="https://lolgab.github.io/scalino/">
-          <span class="name">scalino</span><span class="kind">Toolchain without a JVM</span><span class="year">2026</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/site-scalino.jpg" width="1200" height="900" alt="The scalino site: a terminal compiling and running Hello.scala natively" loading="lazy" decoding="async">
-          <p class="desc">A small scala-cli for Scala Native and Scala.js in which the compiler, the linker, the build tool and the language server are native executables. Nothing in a build runs bytecode, and the machine doesn’t need java.</p>
-          <p class="meta" data-repo="scalino">38 stars</p>
-        </div>
-      </li>
+  <article class="ex ex-a" data-reveal>
+    <a class="shot r" href="https://lolgab.github.io/scalino/"><img src="assets/img/site-scalino.jpg" width="1200" height="900" alt="The scalino site: a terminal compiling and running Hello.scala natively" loading="lazy" decoding="async"></a>
+    <div class="txt">
+      <h3 class="r" style="--i:1">scalino</h3>
+      <p class="kind r" style="--i:2">Toolchain without a JVM, 2026</p>
+      <p class="r" style="--i:3">A small scala-cli for Scala Native and Scala.js in which the compiler, the linker, the build tool and the language server are native executables. Nothing in a build runs bytecode, and the machine doesn’t need java.</p>
+      <p class="meta r" style="--i:4" data-repo="scalino">43 stars</p>
+      <p class="go r" style="--i:5"><a class="link" href="https://lolgab.github.io/scalino/">Site</a><a class="link" href="https://github.com/lolgab/scalino">Source</a></p>
+    </div>
+  </article>
+
+  <article class="ex ex-b" data-reveal>
+    <a class="shot r" href="https://lolgab.github.io/snunit/"><img src="assets/img/site-snunit.jpg" width="1200" height="900" alt="The SNUnit documentation, opening on a ten-line hello world server" loading="lazy" decoding="async"></a>
+    <div class="txt">
+      <h3 class="r" style="--i:1">SNUnit</h3>
+      <p class="kind r" style="--i:2">HTTP server, 2020</p>
+      <p class="r" style="--i:3">HTTP servers in Scala Native on top of FreeUnit, the community fork of NGINX Unit. An application is one executable, restarted when it crashes and balanced across processes. Use it directly or through http4s, Tapir and Cask.</p>
+      <p class="meta r" style="--i:4" data-repo="snunit">150 stars</p>
+      <p class="go r" style="--i:5"><a class="link" href="https://lolgab.github.io/snunit/">Site</a><a class="link" href="https://github.com/lolgab/snunit">Source</a></p>
+    </div>
+  </article>
+
+  <article class="ex ex-c" data-reveal>
+    <a class="shot r" href="https://lolgab.github.io/scalaui/"><img src="assets/img/scalaui-gallery.jpg" width="1600" height="975" alt="A dashboard built with the scalaui stock widgets: a sidebar, four figures, a line chart, progress bars and a table of orders" loading="lazy" decoding="async"></a>
+    <div class="txt">
+      <h3 class="r" style="--i:1">scalaui</h3>
+      <p class="kind r" style="--i:2">Desktop GUI toolkit, 2017</p>
+      <p class="r" style="--i:3">A desktop UI toolkit for Scala Native. An app builds into one executable that runs on Windows, macOS and Linux and opens a native window on each. It links no third-party C libraries: the backends talk to Cocoa and Metal, Win32 and Direct3D, and the X11 and Wayland wire protocols.</p>
+      <p class="meta r" style="--i:4" data-repo="scalaui">77 stars</p>
+      <p class="go r" style="--i:5"><a class="link" href="https://lolgab.github.io/scalaui/">Site</a><a class="link" href="https://github.com/lolgab/scalaui">Source</a></p>
+    </div>
+  </article>
+
+  <article class="ex ex-d" data-reveal>
+    <a class="shot r" href="https://github.com/lolgab/mods-for-legacy-headrush"><img src="assets/img/nam-installer.jpg" width="1200" height="900" alt="The installer window: three device choices, a list of mods to tick, a checkbox to accept the risk and an Install button" loading="lazy" decoding="async"></a>
+    <div class="txt">
+      <h3 class="r" style="--i:1">NAM for HeadRush</h3>
+      <p class="kind r" style="--i:2">Pedalboard firmware, 2026</p>
+      <p class="r" style="--i:3">An installer that adds Neural Amp Modeler to the firmware of the HeadRush Pedalboard, MX5 and Gigboard, so amp and pedal captures run on hardware people already own. Written in C; unofficial and not affiliated with HeadRush.</p>
+      <p class="meta r" style="--i:4" data-repo="mods-for-legacy-headrush">74 stars</p>
+      <p class="go r" style="--i:5"><a class="link" href="https://github.com/lolgab/mods-for-legacy-headrush">Source</a></p>
+    </div>
+  </article>
+
+  <div class="rest" data-reveal="rows">
+    <h3 class="h2 r">The other eight</h3>
+    <ul>
       <li class="r" style="--i:1">
-        <a class="row" href="https://lolgab.github.io/snunit/">
-          <span class="name">SNUnit</span><span class="kind">HTTP server</span><span class="year">2020</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/site-snunit.jpg" width="1200" height="900" alt="The SNUnit documentation, opening on a ten-line hello world server" loading="lazy" decoding="async">
-          <p class="desc">HTTP servers in Scala Native on top of FreeUnit, the community fork of NGINX Unit. An application is one executable, restarted when it crashes and balanced across processes. Use it directly or through http4s, Tapir and Cask.</p>
-          <p class="meta" data-repo="snunit">150 stars</p>
-        </div>
+        <div class="who"><a href="https://lolgab.github.io/snaptest/">snaptest</a><span>Snapshot testing, 2021</span></div>
+        <p class="what">Snapshot tests in the manner of Jest and insta, for munit, ScalaTest, uTest, specs2, weaver and ZIO Test. Snapshots are stored as generated Scala sources, so build tools pick up their changes with no configuration.</p>
+        <img class="pic" src="assets/img/site-snaptest.jpg" width="1200" height="900" alt="The snaptest site, showing a generated snapshot file and a failing diff" loading="lazy" decoding="async">
       </li>
       <li class="r" style="--i:2">
-        <a class="row" href="https://github.com/lolgab/scalaui">
-          <span class="name">scalaui</span><span class="kind">Desktop GUI toolkit</span><span class="year">2017</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/scalaui-gallery.jpg" width="1255" height="1400" alt="The scalaui widget gallery: buttons, sliders, a text editor and a floating window" loading="lazy" decoding="async">
-          <p class="desc">A cross-platform desktop toolkit for Scala Native that links no third-party C libraries. The backends talk to Cocoa and Metal, Win32 and the X11 wire protocol; text shaping, image codecs and the PDF writer are written in Scala.</p>
-          <p class="meta" data-repo="scalaui">77 stars</p>
-        </div>
-      </li>
-      <li class="r" style="--i:3">
-        <a class="row" href="https://github.com/lolgab/snipy">
-          <span class="name">snipy</span><span class="kind">Python interop</span><span class="year">2019</span>
-        </a>
-        <div class="preview">
-<pre><code>import snipy.*
+        <div class="who"><a href="https://github.com/lolgab/snipy">snipy</a><span>Python interop, 2019</span></div>
+        <p class="what">Embeds CPython in a Scala Native binary and calls it through the C API. Python reads as Python, arguments are converted by a macro at compile time, and references are released by the garbage collector.</p>
+<pre class="pic"><code>import snipy.*
 
 @main def demo(): Unit = {
   val json = module("json")
@@ -94,219 +160,93 @@
   )
   println(text.as[String])
 }</code></pre>
-          <p class="desc">Embeds CPython in a Scala Native binary and calls it through the C API. Python reads as Python, arguments are converted by a macro at compile time, and references are released by the garbage collector.</p>
-          <p class="meta" data-repo="snipy">19 stars</p>
-        </div>
       </li>
-      <li class="r" style="--i:4">
-        <a class="row" href="https://lolgab.github.io/snaptest/">
-          <span class="name">snaptest</span><span class="kind">Snapshot testing</span><span class="year">2021</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/site-snaptest.jpg" width="1200" height="900" alt="The snaptest site, showing a generated snapshot file and a failing diff" loading="lazy" decoding="async">
-          <p class="desc">Snapshot tests in the manner of Jest and insta, for munit, ScalaTest, uTest, specs2, weaver and ZIO Test. Snapshots are stored as generated Scala sources, so build tools pick up their changes with no configuration.</p>
-          <p class="meta" data-repo="snaptest">15 stars</p>
-        </div>
-      </li>
-      <li class="r" style="--i:5">
-        <a class="row" href="https://github.com/lolgab/layers-dotty-plugin">
-          <span class="name">Layers</span><span class="kind">Compiler plugin</span><span class="year">2026</span>
-        </a>
-        <div class="preview">
-<pre><code>package application
+      <li class="r" style="--i:3">
+        <div class="who"><a href="https://github.com/lolgab/layers-dotty-plugin">Layers</a><span>Compiler plugin, 2026</span></div>
+        <p class="what">Enforces a layered architecture at compile time. Each package declares what it is allowed to depend on, and an import that crosses a boundary is a compile error. It also reports package cycles and duplicated code.</p>
+<pre class="pic"><code>package application
 
 @layers.dependsOnPackages("domain")
 object layer</code></pre>
-          <p class="desc">Enforces a layered architecture at compile time. Each package declares what it is allowed to depend on, and an import that crosses a boundary is a compile error. It also reports package cycles and duplicated code.</p>
-          <p class="meta" data-repo="layers-dotty-plugin">16 stars</p>
-        </div>
+      </li>
+      <li class="r" style="--i:4">
+        <div class="who"><a href="https://lolgab.github.io/mill-scalablytyped/">mill-scalablytyped</a><span>Mill plugin, 2022</span></div>
+        <p class="what">Runs ScalablyTyped over a package.json from Mill and turns the TypeScript typings of npm packages into Scala.js facades.</p>
+        <img class="pic" src="assets/img/site-mill-scalablytyped.jpg" width="1200" height="900" alt="The mill-scalablytyped documentation with a build file example" loading="lazy" decoding="async">
+      </li>
+      <li class="r" style="--i:5">
+        <div class="who"><a href="https://lolgab.github.io/mill-mima/">mill-mima</a><span>Mill plugin, 2021</span></div>
+        <p class="what">MiMa for Mill: the build fails when a release would break binary compatibility with the one before it.</p>
+        <img class="pic" src="assets/img/site-mill-mima.jpg" width="1200" height="900" alt="The mill-mima documentation" loading="lazy" decoding="async">
       </li>
       <li class="r" style="--i:6">
-        <a class="row" href="https://github.com/lolgab/scala-native-crypto">
-          <span class="name">scala-native-crypto</span><span class="kind">java.security on OpenSSL</span><span class="year">2022</span>
-        </a>
-        <div class="preview">
-          <p class="desc">The java.security and javax.crypto APIs for Scala Native, implemented on OpenSSL, so libraries that hash, sign and encrypt on the JVM compile to native code unchanged.</p>
-          <p class="meta" data-repo="scala-native-crypto">16 stars</p>
-        </div>
+        <div class="who"><a href="https://lolgab.github.io/mill-crossplatform/">mill-crossplatform</a><span>Mill plugin, 2022</span></div>
+        <p class="what">One Mill module for code shared between the JVM, Scala.js and Scala Native, with the source layout sbt-crossproject users expect.</p>
+        <img class="pic" src="assets/img/site-mill-crossplatform.jpg" width="1200" height="900" alt="The mill-crossplatform documentation" loading="lazy" decoding="async">
       </li>
-      <li class="r low" style="--i:7">
-        <a class="row" href="https://github.com/lolgab/scala-native-jdbc">
-          <span class="name">scala-native-jdbc</span><span class="kind">SQLite, DuckDB drivers</span><span class="year">2025</span>
-        </a>
-        <div class="preview">
-          <p class="desc">JDBC drivers for Scala Native, for SQLite and DuckDB, together with builds of Magnum and ScalaSql that run on them until the upstream projects publish for Native.</p>
-          <p class="meta" data-repo="scala-native-jdbc">16 stars</p>
-        </div>
+      <li class="r" style="--i:7">
+        <div class="who"><a href="https://github.com/lolgab/scala-native-crypto">scala-native-crypto</a><span>java.security on OpenSSL, 2022</span></div>
+        <p class="what">The java.security and javax.crypto APIs for Scala Native, implemented on OpenSSL, so libraries that hash, sign and encrypt on the JVM compile to native code unchanged.</p>
       </li>
-      <li class="r gap low" style="--i:8">
-        <a class="row" href="https://lolgab.github.io/mill-scalablytyped/">
-          <span class="name">mill-scalablytyped</span><span class="kind">Mill plugin</span><span class="year">2022</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/site-mill-scalablytyped.jpg" width="1200" height="900" alt="The mill-scalablytyped documentation with a build file example" loading="lazy" decoding="async">
-          <p class="desc">Runs ScalablyTyped over a package.json from Mill and turns the TypeScript typings of npm packages into Scala.js facades.</p>
-          <p class="meta" data-repo="mill-scalablytyped">31 stars</p>
-        </div>
-      </li>
-      <li class="r low" style="--i:9">
-        <a class="row" href="https://lolgab.github.io/mill-mima/">
-          <span class="name">mill-mima</span><span class="kind">Mill plugin</span><span class="year">2021</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/site-mill-mima.jpg" width="1200" height="900" alt="The mill-mima documentation" loading="lazy" decoding="async">
-          <p class="desc">MiMa for Mill: the build fails when a release would break binary compatibility with the one before it.</p>
-          <p class="meta" data-repo="mill-mima">17 stars</p>
-        </div>
-      </li>
-      <li class="r low" style="--i:10">
-        <a class="row" href="https://lolgab.github.io/mill-crossplatform/">
-          <span class="name">mill-crossplatform</span><span class="kind">Mill plugin</span><span class="year">2022</span>
-        </a>
-        <div class="preview">
-          <img src="assets/img/site-mill-crossplatform.jpg" width="1200" height="900" alt="The mill-crossplatform documentation" loading="lazy" decoding="async">
-          <p class="desc">One Mill module for code shared between the JVM, Scala.js and Scala Native, with the source layout sbt-crossproject users expect.</p>
-          <p class="meta" data-repo="mill-crossplatform">14 stars</p>
-        </div>
-      </li>
-      <li class="r gap low" style="--i:11">
-        <a class="row" href="https://github.com/lolgab/mods-for-legacy-headrush">
-          <span class="name">NAM for HeadRush</span><span class="kind">Pedalboard firmware</span><span class="year">2026</span>
-        </a>
-        <div class="preview">
-          <p class="desc">An installer that adds Neural Amp Modeler to the firmware of the HeadRush Pedalboard, MX5 and Gigboard, so amp and pedal captures run on hardware people already own. Written in C; unofficial and not affiliated with HeadRush.</p>
-          <p class="meta" data-repo="mods-for-legacy-headrush">74 stars</p>
-        </div>
+      <li class="r" style="--i:8">
+        <div class="who"><a href="https://github.com/lolgab/scala-native-jdbc">scala-native-jdbc</a><span>SQLite and DuckDB drivers, 2025</span></div>
+        <p class="what">JDBC drivers for Scala Native, for SQLite and DuckDB, together with builds of Magnum and ScalaSql that run on them until the upstream projects publish for Native.</p>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="numbers" data-ink="light" data-reveal>
-  <h2 class="h2 r">Merged pull requests</h2>
-  <p class="lede r" style="--i:1">Most of what I write lands in a repository I didn’t start.</p>
-  <ul class="figs">
-    <li>
-      <span class="fig r" style="--i:2" data-count="3000" data-suffix="+">3,000+</span>
-      <p class="r" style="--i:3"><strong>at Codacy</strong> since July 2019: the services that run every analysis, the linters and scanners packaged as tools, and the cluster under them.</p>
-    </li>
-    <li>
-      <span class="fig r" style="--i:4" data-count="320" data-live="com-lihaoyi">320</span>
-      <p class="r" style="--i:5"><strong>in com-lihaoyi</strong>, where I’m a maintainer. More than half are in Mill: Scala.js and Scala Native support, and caching that holds up in large builds.</p>
-    </li>
-    <li>
-      <span class="fig r" style="--i:6" data-count="74" data-live="scala-native">74</span>
-      <p class="r" style="--i:7"><strong>in Scala Native</strong>: the compiler and runtime, and the libuv event loop that asynchronous code runs on.</p>
-    </li>
-  </ul>
-</section>
-
-<section class="upstream" data-ink="dark">
-  <div class="split">
-    <div class="head" data-reveal>
-      <h2 class="h2 r">Where they went</h2>
-      <p class="lede r" style="--i:1">Public repositories with four or more of my pull requests merged. Each row opens the list on GitHub.</p>
-    </div>
-    <div class="cols" data-reveal="rows">
-      <div>
-        <h3 class="r">com-lihaoyi</h3>
-        <ul>
-          <li class="r" style="--i:1"><a href="https://github.com/com-lihaoyi/mill/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Mill</span><span class="n">167</span></a></li>
-          <li class="r" style="--i:2"><a href="https://github.com/com-lihaoyi/utest/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">uTest</span><span class="n">18</span></a></li>
-          <li class="r" style="--i:3"><a href="https://github.com/com-lihaoyi/upickle/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">uPickle</span><span class="n">15</span></a></li>
-          <li class="r" style="--i:4"><a href="https://github.com/com-lihaoyi/sourcecode/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">sourcecode</span><span class="n">13</span></a></li>
-          <li class="r" style="--i:5"><a href="https://github.com/com-lihaoyi/geny/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">geny</span><span class="n">13</span></a></li>
-          <li class="r" style="--i:6"><a href="https://github.com/com-lihaoyi/scalatags/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Scalatags</span><span class="n">11</span></a></li>
-          <li class="r" style="--i:7"><a href="https://github.com/com-lihaoyi/PPrint/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">PPrint</span><span class="n">11</span></a></li>
-          <li class="r" style="--i:8"><a href="https://github.com/com-lihaoyi/fastparse/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">FastParse</span><span class="n">11</span></a></li>
-        </ul>
-      </div>
-      <div class="cont">
-        <ul aria-label="com-lihaoyi, continued">
-          <li class="r" style="--i:9"><a href="https://github.com/com-lihaoyi/Ammonite/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Ammonite</span><span class="n">11</span></a></li>
-          <li class="r" style="--i:10"><a href="https://github.com/com-lihaoyi/fansi/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">fansi</span><span class="n">10</span></a></li>
-          <li class="r" style="--i:11"><a href="https://github.com/com-lihaoyi/os-lib/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">OS-Lib</span><span class="n">9</span></a></li>
-          <li class="r" style="--i:12"><a href="https://github.com/com-lihaoyi/castor/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Castor</span><span class="n">9</span></a></li>
-          <li class="r" style="--i:13"><a href="https://github.com/com-lihaoyi/requests-scala/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Requests-Scala</span><span class="n">6</span></a></li>
-          <li class="r" style="--i:14"><a href="https://github.com/com-lihaoyi/cask/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Cask</span><span class="n">6</span></a></li>
-          <li class="r" style="--i:15"><a href="https://github.com/com-lihaoyi/acyclic/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/com-lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Acyclic</span><span class="n">5</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="r">Compilers and tooling</h3>
-        <ul>
-          <li class="r" style="--i:5"><a href="https://github.com/joan38/mill-scalafix/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/joan38.png" width="18" height="18" alt="" loading="lazy"><span class="repo">mill-scalafix</span><span class="n">14</span></a></li>
-          <li class="r" style="--i:6"><a href="https://github.com/scalameta/metals/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/scalameta.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Metals</span><span class="n">9</span></a></li>
-          <li class="r" style="--i:7"><a href="https://github.com/carueda/mill-jbuildinfo/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/carueda.png" width="18" height="18" alt="" loading="lazy"><span class="repo">mill-jbuildinfo</span><span class="n">9</span></a></li>
-          <li class="r" style="--i:8"><a href="https://github.com/VirtusLab/scala-cli/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/VirtusLab.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Scala CLI</span><span class="n">8</span></a></li>
-          <li class="r" style="--i:9"><a href="https://github.com/scalacenter/bloop/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/scalacenter.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Bloop</span><span class="n">6</span></a></li>
-          <li class="r" style="--i:10"><a href="https://github.com/alexarchambault/mill-native-image/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/alexarchambault.png" width="18" height="18" alt="" loading="lazy"><span class="repo">mill-native-image</span><span class="n">6</span></a></li>
-          <li class="r" style="--i:11"><a href="https://github.com/scala/scala3/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/scala.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Scala 3</span><span class="n">5</span></a></li>
-          <li class="r" style="--i:12"><a href="https://github.com/scalameta/munit/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/scalameta.png" width="18" height="18" alt="" loading="lazy"><span class="repo">MUnit</span><span class="n">4</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="r">Scala Native</h3>
-        <ul>
-          <li class="r" style="--i:1"><a href="https://github.com/scala-native/scala-native/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/scala-native.png" width="18" height="18" alt="" loading="lazy"><span class="repo">scala-native</span><span class="n">52</span></a></li>
-          <li class="r" style="--i:2"><a href="https://github.com/scala-native/scala-native-loop/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/scala-native.png" width="18" height="18" alt="" loading="lazy"><span class="repo">scala-native-loop</span><span class="n">21</span></a></li>
-          <li class="r" style="--i:3"><a href="https://github.com/tindzk/awesome-scala-native/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/tindzk.png" width="18" height="18" alt="" loading="lazy"><span class="repo">awesome-scala-native</span><span class="n">7</span></a></li>
-        </ul>
-        <h3 class="r" style="--i:4">Libraries and benchmarks</h3>
-        <ul>
-          <li class="r" style="--i:1"><a href="https://github.com/TechEmpower/FrameworkBenchmarks/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/TechEmpower.png" width="18" height="18" alt="" loading="lazy"><span class="repo">TechEmpower benchmarks</span><span class="n">11</span></a></li>
-          <li class="r" style="--i:2"><a href="https://github.com/sake92/sharaf/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/sake92.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Sharaf</span><span class="n">10</span></a></li>
-          <li class="r" style="--i:3"><a href="https://github.com/softwaremill/tapir/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/softwaremill.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Tapir</span><span class="n">6</span></a></li>
-          <li class="r" style="--i:4"><a href="https://github.com/outr/scribe/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/outr.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Scribe</span><span class="n">5</span></a></li>
-          <li class="r" style="--i:5"><a href="https://github.com/softwaremill/sttp/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/softwaremill.png" width="18" height="18" alt="" loading="lazy"><span class="repo">sttp</span><span class="n">4</span></a></li>
-          <li class="r" style="--i:6"><a href="https://github.com/Quafadas/live-server-scala-cli-js/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/Quafadas.png" width="18" height="18" alt="" loading="lazy"><span class="repo">live-server-scala-cli-js</span><span class="n">4</span></a></li>
-          <li class="r" style="--i:7"><a href="https://github.com/lihaoyi/autowire/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged"><img src="assets/img/orgs/lihaoyi.png" width="18" height="18" alt="" loading="lazy"><span class="repo">Autowire</span><span class="n">4</span></a></li>
-        </ul>
-      </div>
+<section class="up" id="upstream" data-reveal>
+  <div class="grid">
+    <h2 class="h2 r">Upstream</h2>
+    <div class="up-main">
+      <p class="r" style="--i:1">I’m a maintainer in com-lihaoyi, where <span data-live="com-lihaoyi" data-count="320">320</span> of my pull requests are merged. More than half are in Mill: Scala.js and Scala Native support, and caching that holds up in large builds. Another <span data-live="scala-native" data-count="74">74</span> are in Scala Native: the compiler and runtime, and the libuv event loop that asynchronous code runs on.</p>
+      <ul class="repos r" style="--i:2" aria-label="Merged pull requests by repository">
+        <li><a href="https://github.com/com-lihaoyi/mill/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Mill <span>167</span></a></li>
+        <li><a href="https://github.com/scala-native/scala-native/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Scala Native <span>52</span></a></li>
+        <li><a href="https://github.com/scala-native/scala-native-loop/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">scala-native-loop <span>21</span></a></li>
+        <li><a href="https://github.com/com-lihaoyi/utest/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">uTest <span>18</span></a></li>
+        <li><a href="https://github.com/com-lihaoyi/upickle/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">uPickle <span>15</span></a></li>
+        <li><a href="https://github.com/joan38/mill-scalafix/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">mill-scalafix <span>14</span></a></li>
+        <li><a href="https://github.com/TechEmpower/FrameworkBenchmarks/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">TechEmpower benchmarks <span>11</span></a></li>
+        <li><a href="https://github.com/com-lihaoyi/Ammonite/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Ammonite <span>11</span></a></li>
+        <li><a href="https://github.com/scalameta/metals/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Metals <span>9</span></a></li>
+        <li><a href="https://github.com/VirtusLab/scala-cli/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Scala CLI <span>8</span></a></li>
+        <li><a href="https://github.com/softwaremill/tapir/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Tapir <span>6</span></a></li>
+        <li><a href="https://github.com/scalacenter/bloop/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Bloop <span>6</span></a></li>
+        <li><a href="https://github.com/scala/scala3/pulls?q=is%3Apr+author%3Alolgab+is%3Amerged">Scala 3 <span>5</span></a></li>
+      </ul>
+      <p class="more r" style="--i:3"><a class="link" href="https://github.com/search?q=author%3Alolgab+type%3Apr+is%3Amerged+-user%3Alolgab&amp;type=pullrequests">Every merged pull request on GitHub</a></p>
     </div>
   </div>
 </section>
 
-<figure class="band">
-  <div class="band-frame">
-    <img src="assets/san-demetrio-panorama.jpg" width="1920" height="573" alt="The roofs of San Demetrio Corone on a hillside, with the plain and the sea behind them" loading="lazy" decoding="async">
-  </div>
-  <figcaption>San Demetrio Corone, Calabria, from Via Panoramica.</figcaption>
-</figure>
-
-<section class="about" id="about" data-ink="dark">
-  <div class="about-row" data-reveal>
-    <div class="side">
-      <h2 class="h2 r">About</h2>
-      <img class="r" style="--i:1" src="assets/img/lorenzo.jpg" width="460" height="460" alt="Lorenzo Gabriele" loading="lazy" decoding="async">
+<section class="about" id="about">
+  <div class="panel">
+    <div class="grid" data-reveal>
+      <div class="side">
+        <h2 class="h2 r">About</h2>
+        <img class="r" style="--i:1" src="assets/img/lorenzo.jpg" width="460" height="460" alt="Lorenzo Gabriele" loading="lazy" decoding="async">
+      </div>
+      <div class="prose">
+        <p class="r" style="--i:1">I’m a software engineer from San Demetrio Corone, and I have worked remotely for Codacy since 2019. I started on the analysis tools, adding linters such as staticcheck, Checkov and Prospector to the product. Today I work on the backend that schedules and runs every analysis: Scala services, PostgreSQL and a Kubernetes cluster full of short-lived jobs.</p>
+        <p class="r" style="--i:2">The rest of my time goes to Scala Native. I like software that starts at once, ships as one file and asks for nothing to be installed first, and I keep finding out how much of the Scala ecosystem can be made to work that way.</p>
+      </div>
     </div>
-    <div class="prose">
-      <p class="r" style="--i:1">I’m a software engineer from San Demetrio Corone, an Arbëreshë town in the hills of Calabria, and I have worked remotely for Codacy since 2019. I started there on the open-source team, wrapping linters for a dozen languages in Docker. Today I work on the backend that schedules and runs every analysis: Scala services, PostgreSQL and a Kubernetes cluster full of short-lived tool pods.</p>
-      <p class="r" style="--i:2">The rest of my time goes to Scala Native. I like software that starts at once, ships as one file and asks for nothing to be installed first, and I keep finding out how much of the Scala ecosystem can be made to work that way. Away from the keyboard I play guitar, which is how a firmware mod for a pedalboard ended up among my repositories.</p>
-    </div>
-  </div>
-
-  <div class="about-row rec" data-reveal="rows">
-    <dl class="facts side r">
-      <div><dt>Based in</dt><dd>San Demetrio Corone, Italy</dd></div>
-      <div><dt>Works at</dt><dd>Codacy, remotely, since 2019</dd></div>
-      <div><dt>Studied</dt><dd>Computer engineering, University of Calabria</dd></div>
-    </dl>
-    <div class="records">
-      <div>
+    <div class="grid records" data-reveal="rows">
+      <div class="rec rec-a">
         <h3 class="r">Work and study</h3>
         <ul>
-          <li class="r" style="--i:1"><span>Codacy <small>Software engineer, backend</small></span><span class="y">2020–now</span></li>
-          <li class="r" style="--i:2"><span>Codacy <small>Open source engineer</small></span><span class="y">2019–2020</span></li>
-          <li class="r" style="--i:3"><span>com-lihaoyi <small>Maintainer. First pull request to Mill in 2018</small></span><span class="y">2018–now</span></li>
-          <li class="r" style="--i:4"><span>University of Calabria <small>Master’s degree in computer engineering</small></span><span class="y">2019</span></li>
-          <li class="r" style="--i:5"><span>University of Calabria <small>Bachelor’s degree in computer engineering</small></span><span class="y">2016</span></li>
+          <li class="r" style="--i:1"><span>Codacy <small>Software engineer, remote</small></span><span class="y">2019–now</span></li>
+          <li class="r" style="--i:2"><span>com-lihaoyi <small>Maintainer. First pull request to Mill in 2018</small></span><span class="y">2018–now</span></li>
+          <li class="r" style="--i:3"><span>University of Calabria <small>Master’s degree in computer engineering</small></span><span class="y">2019</span></li>
+          <li class="r" style="--i:4"><span>University of Calabria <small>Bachelor’s degree in computer engineering</small></span><span class="y">2016</span></li>
         </ul>
       </div>
-      <div>
+      <div class="rec rec-b">
         <h3 class="r">Talks</h3>
         <ul>
-          <li class="r" style="--i:1"><span><a class="link" href="scala-italy/">SNUnit: scaling down HTTP services with Scala Native and NGINX Unit</a> <small>Scala Italy</small></span><span class="y">2023</span></li>
+          <li class="r" style="--i:1"><span><a class="link" href="scala-italy/">SNUnit: scaling down HTTP services with Scala Native and NGINX Unit</a> <small>Scala Italy. The slides are on this site</small></span><span class="y">2023</span></li>
           <li class="r" style="--i:2"><span>Scala Facile: l’ecosistema Singapore <small>Scala Italy, on the com-lihaoyi libraries</small></span><span class="y">2021</span></li>
         </ul>
       </div>
@@ -314,59 +254,30 @@ object layer</code></pre>
   </div>
 </section>
 
-<section class="contact" id="contact" data-ink="light" data-reveal>
-  <h2 class="say r">Write to me about Scala Native, Mill, or work that needs them.</h2>
-  <p class="address r" style="--i:1"><a href="mailto:lorenzolespaul@gmail.com" data-fit>lorenzolespaul@<br>gmail.com</a></p>
-  <div class="contact-foot r" style="--i:2">
-    <p>San Demetrio Corone, Italy. Central European Time.</p>
-    <nav aria-label="Elsewhere">
-      <ul>
+<section class="contact" id="contact" data-reveal>
+  <div class="grid">
+    <div class="contact-say">
+      <h2 class="h2 r">Contact</h2>
+      <p class="r" style="--i:1">Write to me about Scala Native, Mill, or backend work that needs them. I’m in Italy, on Central European Time.</p>
+    </div>
+    <div class="contact-at">
+      <p class="mail r" style="--i:1"><a href="mailto:lorenzolespaul@gmail.com">lorenzolespaul@<wbr>gmail.com</a></p>
+      <ul class="r" style="--i:2">
         <li><a class="link" href="https://github.com/lolgab">GitHub</a></li>
         <li><a class="link" href="https://www.linkedin.com/in/gabrielelorenzo/">LinkedIn</a></li>
         <li><a class="link" href="cv/">Résumé</a></li>
+        <li><a class="link" href="cv/lorenzo-gabriele-cv.pdf">Résumé as PDF</a></li>
       </ul>
-    </nav>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot" data-ink="red" data-reveal>
-  <p class="wordmark r" data-fit>Lorenzo Gabriele</p>
-  <div class="foot-row">
-    <ul class="places r" style="--i:1">
-      <li><a href="cv/">Résumé</a></li>
-      <li><a href="https://github.com/lolgab">github.com/lolgab</a></li>
-      <li><a href="https://www.linkedin.com/in/gabrielelorenzo/">LinkedIn</a></li>
-    </ul>
-    <div class="foot-cols r" style="--i:2">
-      <div>
-        <h3>Projects</h3>
-        <ul>
-          <li><a class="link" href="https://lolgab.github.io/scalino/">scalino</a></li>
-          <li><a class="link" href="https://lolgab.github.io/snunit/">SNUnit</a></li>
-          <li><a class="link" href="https://github.com/lolgab/scalaui">scalaui</a></li>
-          <li><a class="link" href="https://lolgab.github.io/snaptest/">snaptest</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>On this site</h3>
-        <ul>
-          <li><a class="link" href="cv/">Résumé</a></li>
-          <li><a class="link" href="cv/lorenzo-gabriele-cv.pdf">Résumé as PDF</a></li>
-          <li><a class="link" href="scala-italy/">SNUnit talk slides</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Photograph</h3>
-        <p><a class="link" href="https://commons.wikimedia.org/wiki/File:San_Demetrio_-_Panorama.png">San Demetrio, Panorama</a> by Medemit, <a class="link" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via Wikimedia Commons.</p>
-      </div>
-    </div>
-  </div>
-  <div class="legal r" style="--i:3">
-    <p>© 2026 Lorenzo Gabriele</p>
-    <a class="link" href="#top">Back to top</a>
-  </div>
+<footer class="foot">
+  <p>Lorenzo Gabriele, software engineer</p>
+  <p class="credit">Photograph: <a class="link" href="https://commons.wikimedia.org/wiki/File:San_Demetrio_-_Panorama.png">San Demetrio, Panorama</a> by Medemit, <a class="link" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+  <p class="end">© 2026 <a class="link" href="#top">Back to top</a></p>
 </footer>
 
 <script src="assets/site.js" defer></script>
