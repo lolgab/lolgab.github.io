@@ -57,7 +57,7 @@
 
   var lately = document.getElementById('lately');
   if (lately) {
-    search('author:lolgab type:pr is:merged is:public', 20).then(function (res) {
+    search('author:lolgab type:pr is:merged is:public -repo:depaolaluigi123/OfficinaFX', 20).then(function (res) {
       var items = (res.items || []).filter(function (i) { return i.pull_request && i.pull_request.merged_at; });
       items.sort(function (a, b) { return a.pull_request.merged_at < b.pull_request.merged_at ? 1 : -1; });
       items = items.slice(0, 5);
